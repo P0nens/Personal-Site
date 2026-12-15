@@ -98,11 +98,36 @@
             }
         }
 
-        /* Upcoming talks: full width, centered, on its own */
+        /* === CHANGED: Carousel now centers within its parent (.section-content), not the full page === */
         .upcoming-section-wrapper {
             width: 100%;
             max-width: 600px;
             margin: 2rem auto 0 auto;
+        }
+
+        /* === ADDED: CV button beneath the Sorbonne photo === */
+        .photo-cv-btn {
+            display: block;
+            width: fit-content;
+            margin: 1rem auto 0 auto;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--accent, #a51c30);
+            border: 1.5px solid var(--accent, #a51c30);
+            border-radius: 4px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .photo-cv-btn:hover {
+            background: var(--accent, #a51c30);
+            color: #fff;
+        }
+        .photo-cv-btn svg {
+            width: 14px;
+            height: 14px;
+            vertical-align: -1px;
+            margin-right: 0.35em;
         }
     </style>
 </head>
@@ -117,24 +142,35 @@
 
         <!-- ==================== HOME ==================== -->
         <section id="home" class="page-section">
-            <div class="section-layout">
+            <!-- CHANGED: added photo-left so Sorbonne image is on the left -->
+            <div class="section-layout photo-left">
 
                 <div class="photo-section">
                     <div class="photo-frame">
                         <img src="images/place_de_la_sorbonne.jpg" alt="Julian Lee-Sursin at Place de la Sorbonne">
                     </div>
+                    <!-- ADDED: CV button directly beneath the Sorbonne image -->
+                    <a href="cv_red_nov_2026.pdf" class="photo-cv-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        CV
+                    </a>
                 </div>
 
                 <div class="section-content">
                     <section class="intro">
                         <p>Hi! I'm Julian. I'm currently a master's student in cognitive science at the <a href="https://cognition.ens.fr/en">ENS</a>. Last year, I was a visiting scholar in the department of <a href="https://krieger.jhu.edu/comp-thought-lit/">Comparative Thought and Literature</a> at Johns Hopkins University (you can read about my research visit <a class="tt" href="Rapport_de_sejour_final.pdf">here</a>). Before that, I did my MPhil at <a href="https://www.sorbonne-universite.fr">Sorbonne Université</a> and my BA at <a href="https://www.oberlin.edu">Oberlin</a>.</p>
 
-                        <p><span class="sc"><b>Research Areas</b></span>: philosophy of mind/cognitive science, language, epistemology, philosophy of science, AI.
-                           
-                        </p>
+                        <p><span class="sc"><b>Research Areas</b></span>: philosophy of mind/cognitive science, language, epistemology, philosophy of science, AI.</p>
 
-
-                        <!-- Quick Links -->
+                        <!-- CHANGED: Removed PhilPeople quick-link; kept only CV (now also available as button under photo, but keeping here is optional — remove if redundant) -->
+                        <!-- If you want NO quick-links row at all, delete this whole div: -->
+                        <!--
                         <div class="quick-links">
                             <a href="cv_red_nov_2026.pdf" class="quick-link">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -146,66 +182,62 @@
                                 </svg>
                                 CV
                             </a>
-                            <a href="https://philpeople.org/profiles/julian-lee-sursin" target="_blank" rel="noopener" class="quick-link">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                                    <circle cx="12" cy="7" r="4"/>
-                                </svg>
-                                PhilPeople
-                            </a>
                         </div>
+                        -->
                     </section>
+
+                    <!-- CHANGED: Carousel moved inside .section-content so it centers within the text column -->
+                    <div class="upcoming-section-wrapper">
+                        <div class="upcoming-section">
+                            <h3><span class="sc"><b>Upcoming Talks</b></span></h3>
+                            <div class="carousel-container">
+                                <button class="carousel-btn prev" aria-label="Previous talk">&#8249;</button>
+                                <div class="carousel-viewport">
+                                    <div class="carousel-track">
+
+                                        <div class="carousel-card">
+                                            <div class="card-date">Jan 13, 2027</div>
+                                            <!-- CHANGED: "Reason-Partitions" now hyphenated -->
+                                            <div class="card-title">"Why-Questions as Reason-Partitions"</div>
+                                            <div class="card-venue">
+                                                <a href="https://www.apaonline.org/page/eastern" target="_blank" rel="noopener">American Philosophical Association, Eastern Division Meeting</a>,
+                                                <a href="https://www.apaonline.org/page/eastern" target="_blank" rel="noopener">Papers in Progress Workshop</a>
+                                            </div>
+                                            <div class="card-location">📍 Boston, MA</div>
+                                        </div>
+
+                                        <div class="carousel-card">
+                                            <div class="card-date">Feb 16–17, 2027</div>
+                                            <div class="card-title">"Where Self-Correction Stops: Locating Regress-Stoppers in Agent Trajectories"</div>
+                                            <div class="card-coauthors">
+                                                (with <a href="https://hongjooryoo.com" target="_blank" rel="noopener">Hong Joo Ryoo</a>)
+                                            </div>
+                                            <div class="card-venue">
+                                                <a href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noopener">AAAI-27 Conference on Artificial Intelligence</a>,
+                                                <a href="https://bench-to-evidence.github.io" target="_blank" rel="noopener">Bridge Track: From Agent Benchmarks to Deployment Evidence</a>
+                                            </div>
+                                            <div class="card-location">📍 Montréal, Canada</div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <button class="carousel-btn next" aria-label="Next talk">&#8250;</button>
+                            </div>
+                            <div class="carousel-dots"></div>
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
-
-           <!-- Upcoming Talks: centered on its own line -->
-<div class="upcoming-section-wrapper">
-    <div class="upcoming-section">
-        <h3><span class="sc"><b>Upcoming Talks</b></span></h3>
-        <div class="carousel-container">
-            <button class="carousel-btn prev" aria-label="Previous talk">&#8249;</button>
-            <div class="carousel-viewport">
-                <div class="carousel-track">
-
-                    <div class="carousel-card">
-                        <div class="card-date">Jan 13, 2027</div>
-                        <div class="card-title">"Why-Questions as Reason Partitions"</div>
-                        <div class="card-venue">
-                            <a href="https://www.apaonline.org/page/eastern" target="_blank" rel="noopener">American Philosophical Association, Eastern Division Meeting</a>,
-                            <a href="https://www.apaonline.org/page/eastern" target="_blank" rel="noopener">Papers in Progress Workshop</a>
-                        </div>
-                        <div class="card-location">📍 Boston, MA</div>
-                    </div>
-
-                    <div class="carousel-card">
-                        <div class="card-date">Feb 16–17, 2027</div>
-                        <div class="card-title">"Where Self-Correction Stops: Locating Regress-Stoppers in Agent Trajectories"</div>
-                        <div class="card-coauthors">
-                            (with <a href="https://hongjooryoo.com" target="_blank" rel="noopener">Hong Joo Ryoo</a>)
-                        </div>
-                        <div class="card-venue">
-                            <a href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noopener">AAAI-27 Conference on Artificial Intelligence</a>,
-                            <a href="https://bench-to-evidence.github.io" target="_blank" rel="noopener">Bridge Track: From Agent Benchmarks to Deployment Evidence</a>
-                        </div>
-                        <div class="card-location">📍 Montréal, Canada</div>
-                    </div>
-
-                </div>
-            </div>
-            <button class="carousel-btn next" aria-label="Next talk">&#8250;</button>
-        </div>
-        <div class="carousel-dots"></div>
-    </div>
-</div>
-
         </section>
 
         <hr class="section-divider">
 
         <!-- ==================== RESEARCH ==================== -->
         <section id="research" class="page-section">
-            <div class="section-layout photo-left">
+            <!-- CHANGED: removed photo-left class so papers (section-content) are on the left and image is on the right -->
+            <div class="section-layout">
 
                 <div class="photo-section">
                     <div class="photo-frame">
