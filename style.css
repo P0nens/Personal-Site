@@ -231,18 +231,59 @@ html {
 }
 
 /* ================================
-   PHOTO
+   SECTION-CONTENT LAYOUT  /* ADDED — two-column layout used in HTML */
+   ================================ */
+
+.section-content {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    overflow: hidden;              /* ADDED — clip anything that escapes */
+}
+
+/* Default: text left, photo right */
+.section-content .text-column {
+    flex: 1;
+    min-width: 0;                  /* ADDED — allow flex shrink */
+}
+
+.section-content .photo-column {
+    flex: 0 0 28%;                 /* ADDED — fixed proportion, no grow */
+    max-width: 28%;                /* ADDED — hard cap */
+    min-width: 0;                  /* ADDED */
+}
+
+/* photo-left variant: photo left, text right */
+.section-content.photo-left {
+    flex-direction: row-reverse;
+}
+
+.section-content.photo-left .text-column {
+    flex: 1;
+    min-width: 0;
+}
+
+.section-content.photo-left .photo-column {
+    flex: 0 0 28%;
+    max-width: 28%;
+    min-width: 0;
+}
+
+/* ================================
+   PHOTO                           /* FIXED */
    ================================ */
 
 .photo-section {
     display: flex;
     justify-content: center;
     margin-bottom: 2rem;
+    overflow: hidden;              /* FIXED — prevent bleed */
 }
 
 .photo-frame {
-    width: 380px;
-    height: 380px;
+    width: 100%;                   /* FIXED — was 380px; now fills its container */
+    max-width: 380px;              /* FIXED — cap so it doesn't get huge when standalone */
+    aspect-ratio: 1 / 1;          /* FIXED — was height:380px; keeps square via ratio */
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 2px;
@@ -252,11 +293,47 @@ html {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;                /* ADDED — remove inline-image gap */
 }
 
 .photo-frame.small {
-    width: 250px;
-    height: 250px;
+    max-width: 250px;             /* FIXED — was fixed width */
+}
+
+/* When photo-frame is inside a photo-column, fill the column */  /* ADDED */
+.photo-column .photo-frame {
+    max-width: 100%;               /* fill the 28 % column entirely */
+}
+
+/* ================================
+   CV BUTTON (under photo)         /* ADDED */
+   ================================ */
+
+.cv-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    padding: 0.45rem 1rem;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 9pt;
+    text-decoration: none;
+    border-radius: 2px;
+    border: 1px solid var(--accent);
+    transition: all 0.2s ease;
+}
+
+.cv-button:hover {
+    background: var(--bg);
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.cv-button svg {
+    width: 14px;
+    height: 14px;
 }
 
 /* ================================
@@ -378,6 +455,7 @@ a:hover {
     flex: 1;
     overflow: hidden;
     border-radius: 2px;
+    min-width: 0;                  /* ADDED — prevent flex overflow */
 }
 
 .carousel-track {
@@ -890,13 +968,25 @@ ul.varia-list li {
     }
 
     .photo-frame {
-        width: 280px;
-        height: 280px;
+        max-width: 280px;          /* FIXED — was fixed width */
     }
 
     .photo-frame.small {
-        width: 180px;
-        height: 180px;
+        max-width: 180px;          /* FIXED */
+    }
+
+    /* ADDED — stack two-column layouts on mobile */
+    .section-content,
+    .section-content.photo-left {
+        flex-direction: column;
+    }
+
+    .section-content .photo-column,
+    .section-content.photo-left .photo-column {
+        flex: none;
+        max-width: 280px;
+        width: 100%;
+        margin: 0 auto 1.5rem;
     }
 
     .carousel-btn {
